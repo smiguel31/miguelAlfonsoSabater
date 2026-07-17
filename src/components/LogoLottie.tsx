@@ -49,7 +49,7 @@ export default function LogoLottie() {
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="w-14 h-14 cursor-pointer transition-transform duration-300 hover:scale-110 flex items-center justify-center"
+      className="w-14 h-14 cursor-pointer transition-transform duration-300 hover:scale-110 flex items-center justify-center dark:invert"
       style={{ overflow: "hidden" }}
       title="VandDesigns Logo - Hover to Animate"
     />

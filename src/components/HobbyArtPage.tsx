@@ -59,7 +59,6 @@ const chibiArtworks: GraphicDesignProject[] = Object.entries(chibiGlob).map(([fi
   imageGallery: []
 }));
 
-
 interface BeforeAfterSliderProps {
   beforeImage: string;
   afterImage: string;
@@ -83,7 +82,7 @@ function BeforeAfterSlider({ beforeImage, afterImage }: BeforeAfterSliderProps) 
     <div 
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full rounded-lg overflow-hidden border border-zinc-200/80 shadow-inner cursor-ew-resize select-none bg-zinc-100"
+      className="relative w-full rounded-lg overflow-hidden border border-zinc-200/80 dark:border-zinc-800 shadow-inner cursor-ew-resize select-none bg-zinc-100 dark:bg-zinc-900"
       style={{ aspectRatio: "16/10" }}
     >
       {/* After Image (Background) */}
@@ -101,14 +100,13 @@ function BeforeAfterSlider({ beforeImage, afterImage }: BeforeAfterSliderProps) 
         style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
       />
 
-
       {/* Divider Line */}
       <div 
         className="absolute top-0 bottom-0 w-0.5 bg-white shadow-xl pointer-events-none z-10"
         style={{ left: `${sliderPosition}%` }}
       >
         {/* Handle circle */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-zinc-200 shadow-md flex items-center justify-center text-[10px] text-zinc-600 font-mono tracking-tighter">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-md flex items-center justify-center text-[10px] text-zinc-600 dark:text-zinc-300 font-mono tracking-tighter">
           ◀▶
         </div>
       </div>
@@ -149,47 +147,47 @@ export default function HobbyArtPage() {
       
       {/* Page Header */}
       <section className="max-w-4xl mx-auto px-4 text-center space-y-4">
-        <span className="text-xs font-mono tracking-widest text-zinc-500 uppercase">
+        <span className="text-xs font-mono tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
           Personal Creations
         </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 uppercase">
+        <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 uppercase">
           Hobby Art & Illustrations
         </h1>
-        <p className="text-zinc-600 font-sans text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-zinc-600 dark:text-zinc-300 font-sans text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Step into my personal digital sketchbook. A curation of environments, concept landscapes, character drawings, and chibi artwork.
         </p>
       </section>
 
       {/* 1. Digital Paint Section (First Section) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-200/60 pt-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-200/60 dark:border-zinc-800/60 pt-16">
         <div className="flex items-center gap-3 mb-10">
-          <Brush size={20} className="text-zinc-700 animate-pulse" />
-          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 uppercase">
+          <Brush size={20} className="text-zinc-700 dark:text-zinc-400 animate-pulse" />
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 uppercase">
             Digital Paintings
           </h2>
         </div>
 
         {/* Featured Before/After Comparison Spotlight */}
         {beforeImage && afterImage && (
-          <div className="mb-12 bg-white rounded-xl border border-zinc-100 overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300 p-6 grid md:grid-cols-5 gap-8 items-center">
+          <div className="mb-12 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 p-6 grid md:grid-cols-5 gap-8 items-center">
             <div className="md:col-span-2 space-y-4">
-              <span className="inline-block px-2.5 py-1 bg-zinc-100 rounded text-zinc-600 text-[10px] font-mono uppercase tracking-wider border border-zinc-200/40">
+              <span className="inline-block px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 rounded text-zinc-600 dark:text-zinc-300 text-[10px] font-mono uppercase tracking-wider border border-zinc-200/40 dark:border-zinc-700/50">
                 Interactive Study
               </span>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 leading-tight">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 leading-tight">
                 Before & After Painting Process
               </h3>
-              <p className="text-zinc-600 text-sm leading-relaxed">
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm leading-relaxed">
                 Hover your mouse back and forth over the artwork comparison screen to reveal the original sketch underneath and the final painted digital environment details.
               </p>
               <div className="flex gap-4 text-xs font-mono text-zinc-500 pt-2">
                 <div>
-                  <span className="block text-[10px] uppercase text-zinc-400">Left Side</span>
-                  <span>Original Photo / Sketch (Before)</span>
+                  <span className="block text-[10px] uppercase text-zinc-400 dark:text-zinc-500">Left Side</span>
+                  <span className="dark:text-zinc-400">Original Photo / Sketch (Before)</span>
                 </div>
-                <div className="border-l border-zinc-200 pl-4">
-                  <span className="block text-[10px] uppercase text-zinc-400">Right Side</span>
-                  <span>Finished Painting (After)</span>
+                <div className="border-l border-zinc-200 dark:border-zinc-800 pl-4">
+                  <span className="block text-[10px] uppercase text-zinc-400 dark:text-zinc-500">Right Side</span>
+                  <span className="dark:text-zinc-400">Finished Painting (After)</span>
                 </div>
               </div>
             </div>
@@ -212,7 +210,7 @@ export default function HobbyArtPage() {
                 setSelectedArt(art);
                 setActiveArtList(paintArtworks);
               }}
-              className="group relative overflow-hidden rounded-lg bg-zinc-50 border border-zinc-100 shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer aspect-square"
+              className="group relative overflow-hidden rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-805 shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer aspect-square"
             >
               <img
                 src={art.imageUrl}
@@ -236,10 +234,10 @@ export default function HobbyArtPage() {
       </section>
 
       {/* 2. Chibi Art Section (Second Section) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-200/60 pt-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-200/60 dark:border-zinc-800/60 pt-16">
         <div className="flex items-center gap-3 mb-10">
-          <Heart size={20} className="text-zinc-700 animate-pulse" />
-          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 uppercase">
+          <Heart size={20} className="text-zinc-700 dark:text-zinc-400 animate-pulse" />
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 uppercase">
             Chibi Artworks
           </h2>
         </div>
@@ -256,7 +254,7 @@ export default function HobbyArtPage() {
                 setSelectedArt(art);
                 setActiveArtList(chibiArtworks);
               }}
-              className="group relative overflow-hidden rounded-lg bg-zinc-50 border border-zinc-100 shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer aspect-square"
+              className="group relative overflow-hidden rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-805 shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer aspect-square"
             >
               <img
                 src={art.imageUrl}
@@ -294,4 +292,3 @@ export default function HobbyArtPage() {
     </div>
   );
 }
-

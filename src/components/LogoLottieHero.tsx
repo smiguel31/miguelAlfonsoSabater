@@ -28,7 +28,7 @@ export default function LogoLottieHero() {
     <div
       id="lottie-logo-hero"
       ref={containerRef}
-      className="w-32 h-32 md:w-40 md:h-40 mx-auto select-none opacity-90 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+      className="w-32 h-32 md:w-40 md:h-40 mx-auto select-none opacity-90 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center dark:invert"
       style={{ overflow: "hidden" }}
       title="VandDesigns Animated Logo"
     />

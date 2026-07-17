@@ -1,13 +1,20 @@
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import LogoLottie from "./LogoLottie";
 
 interface NavbarProps {
   currentPage: string;
   setCurrentPage: (page: string) => void;
+  theme: "light" | "dark";
+  toggleTheme: () => void;
 }
 
-export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
+export default function Navbar({
+  currentPage,
+  setCurrentPage,
+  theme,
+  toggleTheme,
+}: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -27,9 +34,6 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
     { id: "hobby", label: "Hobby Art" },
   ];
 
-
-
-
   const handleNavClick = (id: string) => {
     setCurrentPage(id);
     window.location.hash = id;
@@ -42,7 +46,7 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
       id="main-navigation-bar"
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/80 backdrop-blur-md border-b border-zinc-200/50 py-3 shadow-xs"
+          ? "bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200/50 dark:border-zinc-800/50 py-3 shadow-xs"
           : "bg-transparent py-5"
       }`}
     >
@@ -59,10 +63,10 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
             <LogoLottie />
 
             <div className="flex flex-col">
-              <span className="font-display font-bold text-sm tracking-widest text-zinc-900 group-hover:text-zinc-600 transition-colors uppercase">
+              <span className="font-display font-bold text-sm tracking-widest text-zinc-900 dark:text-white group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors uppercase">
                 MIGUEL SABATER
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 tracking-wider">
+              <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 tracking-wider">
                 DESIGNER & DEVELOPER
               </span>
             </div>
@@ -78,33 +82,42 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
                   onClick={() => handleNavClick(item.id)}
                   className={`relative px-4 py-2 text-xs font-mono tracking-wider font-medium uppercase transition-colors cursor-pointer ${
                     isActive
-                      ? "text-zinc-950 font-semibold"
-                      : "text-zinc-500 hover:text-zinc-900"
+                      ? "text-zinc-950 dark:text-white font-semibold"
+                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                   }`}
                 >
                   {item.label}
                   {/* Underline for active state */}
                   {isActive && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-zinc-900" />
+                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-zinc-900 dark:bg-white" />
                   )}
                 </button>
               );
             })}
 
-            {/* Quick Contact Badge */}
-            <a
-              href="mailto:sabatermiguelalfonso@gmail.com"
-              className="ml-4 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded text-xs font-mono uppercase tracking-wider flex items-center gap-1 transition-all"
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              className="ml-4 p-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+              aria-label="Toggle Theme"
+              title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
             >
-              Contact <ArrowUpRight size={12} />
-            </a>
+              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          {/* Mobile Menu & Theme Button Container */}
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="p-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+              aria-label="Toggle Theme"
+            >
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -116,7 +129,7 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-zinc-200 shadow-lg px-4 pt-3 pb-6 space-y-2">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 shadow-lg px-4 pt-3 pb-6 space-y-2">
           {navItems.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -125,22 +138,14 @@ export default function Navbar({ currentPage, setCurrentPage }: NavbarProps) {
                 onClick={() => handleNavClick(item.id)}
                 className={`w-full text-left px-4 py-3 text-xs font-mono tracking-widest uppercase rounded-md transition-colors ${
                   isActive
-                    ? "bg-zinc-100 text-zinc-950 font-semibold"
-                    : "text-zinc-500 hover:text-zinc-950 hover:bg-zinc-50"
+                    ? "bg-zinc-100 dark:bg-zinc-900 text-zinc-950 dark:text-white font-semibold"
+                    : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-900"
                 }`}
               >
                 {item.label}
               </button>
             );
           })}
-          <div className="pt-4 px-4">
-            <a
-              href="mailto:sabatermiguelalfonso@gmail.com"
-              className="w-full justify-center px-4 py-3 bg-zinc-900 hover:bg-zinc-800 text-white rounded text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-colors"
-            >
-              Send an Email <ArrowUpRight size={14} />
-            </a>
-          </div>
         </div>
       )}
     </nav>

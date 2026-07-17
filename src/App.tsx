@@ -14,6 +14,21 @@ export default function App() {
     return ["home", "design", "web", "hobby"].includes(hash) ? hash : "home";
   });
 
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark"; // Default to dark mode as the main mode
+  });
+
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   // Synchronize state with browser forward/back buttons (hash change listener)
   useEffect(() => {
     const handleHashChange = () => {
@@ -27,11 +42,20 @@ export default function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   return (
-    <div className="min-h-screen bg-[#fcfcfc] flex flex-col justify-between font-sans selection:bg-zinc-900 selection:text-white">
+    <div className="min-h-screen flex flex-col justify-between font-sans selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
       
       {/* 1. Header / Navbar */}
-      <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      <Navbar
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
 
       {/* 2. Main Page Content with transitions */}
       <main className="flex-grow pt-24 pb-16">
